@@ -1,0 +1,264 @@
+
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="한국외국어대학교 컴퓨터공학부 김민겸의 개인 포트폴리오">
+    <title>Kim Mingyeom | Portfolio</title>
+
+    <link rel="stylesheet" href="style.css">
+    <script type="module" src="js/PortfolioApp.js"></script>
+</head>
+<body>
+
+    <!-- Navigation -->
+    <header class="header">
+        <nav class="navbar">
+            <a href="#home" class="logo">MINGYEOM.</a>
+
+            <button class="menu-toggle" id="menuToggle"
+                aria-label="메뉴 열기" aria-expanded="false">
+                <span></span>
+                <span></span>
+                <span></span>
+            </button>
+
+            <ul class="nav-menu" id="navMenu">
+                <li><a href="#home">HOME</a></li>
+                <li><a href="#about">ABOUT</a></li>
+                <li><a href="#skills">SKILLS</a></li>
+                <li><a href="#projects">PROJECTS</a></li>
+                <li><a href="#contact">CONTACT</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main>
+
+        <!-- Home Section -->
+        <section id="home" class="hero">
+            <div class="hero-content">
+                <p class="sub-title">COMPUTER ENGINEERING STUDENT</p>
+
+                <h1>
+                    Hello, I'm<br>
+                    <span>Mingyeom.</span>
+                </h1>
+
+                <h2>Learning, Building, and Growing.</h2>
+
+                <p class="hero-description">
+                    다양한 기술을 배우고 경험하며<br>
+                    나만의 개발 방향을 찾아가는 컴퓨터공학 전공 학생입니다.
+                </p>
+
+                <a href="#about" class="main-button">
+                    ABOUT ME <span>↗</span>
+                </a>
+            </div>
+
+            <div class="hero-bottom">
+                <span>BASED IN SOUTH KOREA</span>
+                <span>SCROLL TO EXPLORE ↓</span>
+            </div>
+        </section>
+
+        <!-- About Section -->
+        <section id="about" class="section">
+            <div class="section-heading">
+                <span>01 / ABOUT</span>
+                <h2>About Me.</h2>
+            </div>
+
+            <div class="about-content">
+                <div class="about-text">
+                    <h3>
+                        안녕하세요,<br>
+                        김민겸입니다.
+                    </h3>
+
+                    <p>
+                        한국외국어대학교 컴퓨터공학부에 재학 중인
+                        컴퓨터공학 전공 학생입니다.
+                    </p>
+
+                    <p>
+                        C++, Python 등의 프로그래밍 언어와
+                        웹 프로그래밍을 학습하고 있습니다.
+                        전공 수업과 다양한 과제를 통해 프로그래밍 역량을
+                        키워 나가고 있습니다.
+                    </p>
+
+                    <p>
+                        아직 특정 개발 분야를 정하지는 않았지만,
+                        다양한 기술을 경험하며 저만의 진로와
+                        개발 방향을 찾아가고 있습니다.
+                    </p>
+                </div>
+
+                <div class="about-info">
+                    <div class="info-item">
+                        <span>UNIVERSITY</span>
+                        <p>한국외국어대학교</p>
+                    </div>
+
+                    <div class="info-item">
+                        <span>MAJOR</span>
+                        <p>컴퓨터공학부</p>
+                    </div>
+
+                    <div class="info-item">
+                        <span>GRADE</span>
+                        <p>3rd Year</p>
+                    </div>
+
+                    <div class="info-item">
+                        <span>MILITARY SERVICE</span>
+                        <p>Completed</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Skills Section -->
+        <section id="skills" class="section">
+            <div class="section-heading">
+                <span>02 / SKILLS</span>
+                <h2>What I Learn.</h2>
+            </div>
+
+            <p class="section-description">
+                현재 학습하고 있는 기술과 프로그래밍 언어입니다.
+            </p>
+
+            <div class="skills-grid">
+                <div class="skill-card">
+                    <span class="skill-number">01</span>
+                    <h3>C++</h3>
+                    <p>Programming Language</p>
+                </div>
+
+                <div class="skill-card">
+                    <span class="skill-number">02</span>
+                    <h3>Python</h3>
+                    <p>Programming Language</p>
+                </div>
+
+                <div class="skill-card">
+                    <span class="skill-number">03</span>
+                    <h3>HTML / CSS</h3>
+                    <p>Web Development</p>
+                </div>
+
+                <div class="skill-card">
+                    <span class="skill-number">04</span>
+                    <h3>JavaScript</h3>
+                    <p>Web Programming</p>
+                </div>
+
+                <div class="skill-card">
+                    <span class="skill-number">05</span>
+                    <h3>PostgreSQL</h3>
+                    <p>Database</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Projects Section -->
+        <section id="projects" class="section">
+            <div class="section-heading">
+                <span>03 / PROJECTS</span>
+                <h2>My Projects.</h2>
+            </div>
+
+            <p class="section-description">
+                전공 수업과 학습 과정에서 진행한 프로젝트입니다.
+            </p>
+
+            <!-- 프로젝트 검색 및 필터 -->
+            <div class="project-controls">
+                <input type="search" id="projectSearch"
+                    placeholder="프로젝트 이름 또는 기술 검색"
+                    aria-label="프로젝트 검색">
+
+                <select id="categoryFilter" aria-label="카테고리 필터">
+                    <option value="ALL">전체 카테고리</option>
+                    <option value="DATABASE">DATABASE</option>
+                    <option value="WEB">WEB DEVELOPMENT</option>
+                    <option value="PROGRAMMING">PROGRAMMING</option>
+                </select>
+
+                <button type="button" id="resetProjects" class="project-reset">
+                    초기화
+                </button>
+            </div>
+
+            <p id="projectCount" class="project-count" aria-live="polite"></p>
+
+            <!-- ProjectRenderer가 프로젝트 카드를 생성하는 영역 -->
+            <div class="projects-grid" id="projectsGrid"></div>
+
+            <p id="emptyMessage" class="empty-message" hidden>
+                검색 결과가 없습니다.
+            </p>
+
+            <!-- 새 프로젝트 등록 -->
+            <form id="projectForm" class="project-form">
+                <h3>새 프로젝트 추가</h3>
+                <div class="project-form-grid">
+                    <input type="text" id="newTitle" placeholder="프로젝트 제목" required>
+                    <select id="newCategory" required>
+                        <option value="">카테고리 선택</option>
+                        <option value="DATABASE">DATABASE</option>
+                        <option value="WEB">WEB DEVELOPMENT</option>
+                        <option value="PROGRAMMING">PROGRAMMING</option>
+                    </select>
+                    <input type="text" id="newTags" placeholder="기술 태그 (쉼표로 구분)" required>
+                </div>
+                <textarea id="newDescription" placeholder="프로젝트 설명" rows="3" required></textarea>
+                <button type="submit" class="project-reset">프로젝트 등록</button>
+                <p id="formMessage" class="form-message" aria-live="polite"></p>
+            </form>
+        </section>
+
+        <!-- Contact Section -->
+        <section id="contact" class="section contact-section">
+            <div class="section-heading">
+                <span>04 / CONTACT</span>
+                <h2>Let's Connect.</h2>
+            </div>
+
+            <p class="contact-description">
+                새로운 경험과 배움을 통해 성장하고 있습니다.<br>
+                언제든 편하게 연락해 주세요.
+            </p>
+
+            <div class="contact-info">
+                <div>
+                    <span>EMAIL</span>
+                    <a href="mailto:mingyeom1010@hufs.ac.kr">
+                        mingyeom1010@hufs.ac.kr
+                    </a>
+                </div>
+
+                <div>
+                    <span>GITHUB</span>
+                    <a href="https://github.com/" target="_blank"
+                        rel="noopener noreferrer">
+                        Visit My GitHub ↗
+                    </a>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <p>© 2026 KIM MINGYEOM. ALL RIGHTS RESERVED.</p>
+        <a href="#home">BACK TO TOP ↑</a>
+    </footer>
+
+</body>
+</html>
