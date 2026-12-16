@@ -166,35 +166,55 @@
         </section>
 
         <!-- Projects Section -->
-        <section id="projects" class="section">
-            <div class="section-heading">
-                <span>03 / PROJECTS</span>
-                <h2>My Projects.</h2>
-            </div>
+       <section id="projects" class="projects-section">
+    <h2>My Projects</h2>
+    <p>My programming projects</p>
 
-            <p class="section-description">
-                전공 수업과 학습 과정에서 진행한 프로젝트입니다.
-            </p>
+    <div class="project-controls">
+        <input type="text" id="searchInput"
+               placeholder="Search projects...">
 
-            <!-- 프로젝트 검색 및 필터 -->
-            <div class="project-controls">
-                <input type="search" id="projectSearch"
-                    placeholder="프로젝트 이름 또는 기술 검색"
-                    aria-label="프로젝트 검색">
+        <select id="categoryFilter">
+            <option value="ALL">All Categories</option>
+            <option value="DATABASE">Database</option>
+            <option value="WEB">Web Development</option>
+            <option value="PROGRAMMING">Programming</option>
+        </select>
 
-                <select id="categoryFilter" aria-label="카테고리 필터">
-                    <option value="ALL">전체 카테고리</option>
-                    <option value="DATABASE">DATABASE</option>
-                    <option value="WEB">WEB DEVELOPMENT</option>
-                    <option value="PROGRAMMING">PROGRAMMING</option>
-                </select>
+        <button id="resetButton">Reset</button>
+    </div>
 
-                <button type="button" id="resetProjects" class="project-reset">
-                    초기화
-                </button>
-            </div>
+    <div id="projectCount"></div>
 
-            <p id="projectCount" class="project-count" aria-live="polite"></p>
+    <div class="projects-grid" id="projectList"></div>
+
+    <h3>Add New Project</h3>
+
+    <form id="projectForm">
+        <input type="text" id="projectTitle"
+               placeholder="Project title" required>
+
+        <select id="projectCategory" required>
+            <option value="">Select category</option>
+            <option value="DATABASE">Database</option>
+            <option value="WEB">Web Development</option>
+            <option value="PROGRAMMING">Programming</option>
+        </select>
+
+        <input type="text" id="projectTags"
+               placeholder="Tags (comma separated)">
+
+        <textarea id="projectDescription"
+                  placeholder="Project description"
+                  required></textarea>
+
+        <button type="submit">Add Project</button>
+    </form>
+
+    <p id="message"></p>
+</section>
+
+<script src="script.js" defer></script>
 
             <!-- ProjectRenderer가 프로젝트 카드를 생성하는 영역 -->
             <div class="projects-grid" id="projectsGrid"></div>
