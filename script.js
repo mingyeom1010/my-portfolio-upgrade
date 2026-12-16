@@ -1,91 +1,85 @@
 
-// 1. Project Class
-// 개별 프로젝트의 정보와 규칙을 관리합니다.
+// 1. Project class
+// 프로젝트의 정보와 유효성을 관리합니다.
 class Project {
     constructor(title, category, description, tags) {
-        if (!title.trim() || !description.trim()) {
+        if (!title || !description) {
             throw new Error("Title and description are required.");
         }
 
-        const categories = ["DATABASE", "WEB", "PROGRAMMING"];
-
-        if (!categories.includes(category)) {
-            throw new Error("Invalid project category.");
-        }
-
-        this.title = title.trim();
+        this.title = title;
         this.category = category;
-        this.description = description.trim();
+        this.description = description;
         this.tags = tags;
     }
 }
 
-// 2. ProjectManager Class
-// 전체 프로젝트 목록과 검색 기능을 관리합니다.
+// 2. ProjectManager class
+// 프로젝트 목록을 저장하고 검색 및 추가를 담당합니다.
 class ProjectManager {
-    #projects;
+    #projects = [];
 
     constructor() {
-        this.#projects = [
+        this.#projects.push(
             new Project(
                 "TPCH Database Project",
                 "DATABASE",
                 "A database project using PostgreSQL and SQL.",
                 ["PostgreSQL", "SQL"]
-            ),
+            )
+        );
+
+        this.#projects.push(
             new Project(
                 "University Course Explorer",
                 "WEB",
-                "A web project using JavaScript and DataTables.",
+                "A website for exploring university courses.",
                 ["JavaScript", "DataTables"]
-            ),
+            )
+        );
+
+        this.#projects.push(
             new Project(
                 "C++ Programming",
                 "PROGRAMMING",
-                "A programming project using C++ and OOP.",
+                "Programming exercises using C++ and OOP.",
                 ["C++", "OOP"]
             )
-        ];
+        );
     }
 
-    // 프로젝트 추가
+    getAll() {
+        return [...this.#projects];
+    }
+
     addProject(project) {
-        const duplicated = this.#projects.some(
+        const exists = this.#projects.some(
             item => item.title.toLowerCase() === project.title.toLowerCase()
         );
 
-        if (duplicated) {
+        if (exists) {
             throw new Error("This project already exists.");
         }
 
         this.#projects.push(project);
     }
 
-    // 검색 및 카테고리 필터
     search(keyword, category) {
         return this.#projects.filter(project => {
-            const text = (
-                project.title + " " +
-                project.description + " " +
-                project.tags.join(" ")
-            ).toLowerCase();
+            const matchesKeyword =
+                project.title.toLowerCase().includes(keyword.toLowerCase()) ||
+                project.description.toLowerCase().includes(keyword.toLowerCase());
 
-            const matchesKeyword = text.includes(keyword.toLowerCase());
             const matchesCategory =
                 category === "ALL" || project.category === category;
 
             return matchesKeyword && matchesCategory;
         });
     }
-
-    // 전체 프로젝트 반환
-    getAll() {
-        return [...this.#projects];
-    }
 }
 
-// 3. ProjectRenderer Class
-// 프로젝트 데이터를 HTML 카드로 표시합니다.
+// 3. ProjectRenderer class
+// 프로젝트 정보를 HTML 화면에 표시합니다.
 class ProjectRenderer {
     constructor(container) {
         this.container = container;
@@ -95,8 +89,7 @@ class ProjectRenderer {
         this.container.innerHTML = "";
 
         if (projects.length === 0) {
-            this.container.innerHTML =
-                "<p>No projects found.</p>";
+            this.container.textContent = "No projects found.";
             return;
         }
 
@@ -104,94 +97,99 @@ class ProjectRenderer {
             const card = document.createElement("article");
             card.className = "project-card";
 
+            const category = document.createElement("p");
+            category.className = "project-category";
+            category.textContent = project.category;
+
             const title = document.createElement("h3");
             title.textContent = project.title;
-
-            const category = document.createElement("p");
-            category.textContent = project.category;
 
             const description = document.createElement("p");
             description.textContent = project.description;
 
-            const tags = document.createElement("p");
-            tags.textContent = project.tags.join(" · ");
+            const tags = document.createElement("div");
+            tags.className = "project-tags";
 
-            card.append(title, category, description, tags);
+            project.tags.forEach(tag => {
+                const span = document.createElement("span");
+                span.textContent = tag;
+                tags.appendChild(span);
+            });
+
+            card.append(category, title, description, tags);
             this.container.appendChild(card);
-        });
+        }
     }
 }
 
-// 4. PortfolioApp Class
-// 사용자 입력을 받고 다른 객체들과 협력합니다.
+// 4. PortfolioApp class
+// 사용자 입력과 각 객체의 협력을 관리합니다.
 class PortfolioApp {
     constructor() {
         this.manager = new ProjectManager();
 
-        this.renderer = new ProjectRenderer(
-            document.getElementById("projectList")
-        );
+        this.container = document.getElementById("projectList");
+        this.renderer = new ProjectRenderer(this.container);
 
         this.searchInput = document.getElementById("searchInput");
         this.categoryFilter = document.getElementById("categoryFilter");
-        this.projectForm = document.getElementById("projectForm");
         this.projectCount = document.getElementById("projectCount");
-        this.message = document.getElementById("message");
 
-        this.bindEvents();
-        this.updateProjects();
+        this.form = document.getElementById("projectForm");
+        this.formMessage = document.getElementById("formMessage");
+
+        this.init();
     }
 
-    // 이벤트 연결
-    bindEvents() {
+    init() {
+        this.renderProjects();
+
         this.searchInput.addEventListener("input", () => {
-            this.updateProjects();
+            this.renderProjects();
         });
 
         this.categoryFilter.addEventListener("change", () => {
-            this.updateProjects();
+            this.renderProjects();
         });
 
-        document.getElementById("resetButton")
-            .addEventListener("click", () => {
-                this.searchInput.value = "";
-                this.categoryFilter.value = "ALL";
-                this.updateProjects();
-                this.message.textContent = "Filters have been reset.";
-            });
+        document.getElementById("resetButton").addEventListener("click", () => {
+            this.searchInput.value = "";
+            this.categoryFilter.value = "ALL";
+            this.renderProjects();
+        });
 
-        this.projectForm.addEventListener("submit", event => {
+        this.form.addEventListener("submit", event => {
             event.preventDefault();
             this.addProject();
         });
     }
 
-    // 검색 결과를 화면에 업데이트
-    updateProjects() {
+    renderProjects() {
         const keyword = this.searchInput.value;
         const category = this.categoryFilter.value;
 
-        const results = this.manager.search(keyword, category);
+        const projects = this.manager.search(keyword, category);
 
-        this.renderer.render(results);
+        this.renderer.render(projects);
         this.projectCount.textContent =
-            "Showing " + results.length + " of " +
-            this.manager.getAll().length + " projects";
+            "Matching projects: " + projects.length;
     }
 
-    // 새 프로젝트 등록
     addProject() {
         try {
-            const title = document.getElementById("projectTitle").value;
+            const title = document.getElementById("projectTitle").value.trim();
             const category = document.getElementById("projectCategory").value;
-            const description =
-                document.getElementById("projectDescription").value;
+            const description = document.getElementById("projectDescription").value.trim();
 
             const tagText = document.getElementById("projectTags").value;
-
-            const tags = tagText.split(",")
+            const tags = tagText
+                .split(",")
                 .map(tag => tag.trim())
                 .filter(tag => tag !== "");
+
+            if (!category) {
+                throw new Error("Please select a category.");
+            }
 
             const project = new Project(
                 title,
@@ -202,20 +200,18 @@ class PortfolioApp {
 
             this.manager.addProject(project);
 
-            this.projectForm.reset();
-            this.searchInput.value = "";
-            this.categoryFilter.value = "ALL";
+            this.form.reset();
+            this.formMessage.textContent = "Project added successfully!";
 
-            this.updateProjects();
-            this.message.textContent = "Project added successfully!";
+            this.renderProjects();
 
         } catch (error) {
-            this.message.textContent = error.message;
+            this.formMessage.textContent = error.message;
         }
     }
 }
 
-// 페이지가 준비되면 프로그램 실행
+// Start the application after the HTML has loaded.
 document.addEventListener("DOMContentLoaded", () => {
     new PortfolioApp();
 });
