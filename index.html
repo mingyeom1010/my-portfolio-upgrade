@@ -1,123 +1,232 @@
 
 <!DOCTYPE html>
-<html lang="en">
+<html lang="ko">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>My Portfolio</title>
+    <title>Kim Mingyeom | Portfolio</title>
     <link rel="stylesheet" href="style.css">
     <script src="script.js" defer></script>
 </head>
 <body>
 
-    <header>
+    <header class="header">
         <nav class="navbar">
-            <h2 class="logo">My Portfolio</h2>
-            <ul>
-                <li><a href="#home">Home</a></li>
-                <li><a href="#about">About</a></li>
-                <li><a href="#skills">Skills</a></li>
-                <li><a href="#projects">Projects</a></li>
-                <li><a href="#contact">Contact</a></li>
+            <a href="#home" class="logo">MINGYEOM.</a>
+
+            <button class="menu-toggle" id="menuToggle"
+                aria-label="메뉴 열기" aria-expanded="false">
+                ☰
+            </button>
+
+            <ul class="nav-menu" id="navMenu">
+                <li><a href="#home">HOME</a></li>
+                <li><a href="#about">ABOUT</a></li>
+                <li><a href="#skills">SKILLS</a></li>
+                <li><a href="#projects">PROJECTS</a></li>
+                <li><a href="#contact">CONTACT</a></li>
             </ul>
         </nav>
     </header>
 
-    <section id="home" class="section home">
-        <div>
-            <p class="green">WELCOME TO MY PORTFOLIO</p>
-            <h1>Hello, I'm <span>Kim Mingyeom</span></h1>
-            <h2>Computer Science Student</h2>
-            <p>Welcome to my personal portfolio website.</p>
-            <a href="#projects" class="btn">View Projects</a>
-        </div>
-    </section>
+    <main>
+        <!-- HOME -->
+        <section id="home" class="hero">
+            <div class="hero-content">
+                <p class="sub-title">COMPUTER ENGINEERING STUDENT</p>
+                <h1>Hello, I'm<br><span>Mingyeom.</span></h1>
+                <h2>Learning, Building, and Growing.</h2>
+                <p class="hero-description">
+                    다양한 기술을 배우고 경험하며<br>
+                    나만의 개발 방향을 찾아가는 학생입니다.
+                </p>
+                <a href="#about" class="main-button">ABOUT ME ↗</a>
+            </div>
 
-    <section id="about" class="section">
-        <h2>About Me</h2>
-        <div class="content-box">
-            <p>
-                Hello! I'm a Computer Science student interested in
-                programming, web development, and technology.
+            <div class="hero-bottom">
+                <span>BASED IN SOUTH KOREA</span>
+                <span>SCROLL TO EXPLORE ↓</span>
+            </div>
+        </section>
+
+        <!-- ABOUT -->
+        <section id="about" class="section">
+            <div class="section-heading">
+                <span>01 / ABOUT</span>
+                <h2>About Me.</h2>
+            </div>
+
+            <div class="about-content">
+                <div class="about-text">
+                    <h3>안녕하세요,<br>김민겸입니다.</h3>
+                    <p>
+                        한국외국어대학교 컴퓨터공학부에 재학 중인
+                        컴퓨터공학 전공 학생입니다.
+                    </p>
+                    <p>
+                        C++, Python 등의 프로그래밍 언어와
+                        웹 프로그래밍을 학습하고 있습니다.
+                    </p>
+                    <p>
+                        아직 특정 개발 분야를 정하지는 않았지만,
+                        다양한 기술을 경험하며 진로를 탐색하고 있습니다.
+                    </p>
+                </div>
+
+                <div class="about-info">
+                    <div class="info-item">
+                        <span>UNIVERSITY</span>
+                        <p>한국외국어대학교</p>
+                    </div>
+                    <div class="info-item">
+                        <span>MAJOR</span>
+                        <p>컴퓨터공학부</p>
+                    </div>
+                    <div class="info-item">
+                        <span>GRADE</span>
+                        <p>3rd Year</p>
+                    </div>
+                    <div class="info-item">
+                        <span>MILITARY SERVICE</span>
+                        <p>Completed</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- SKILLS -->
+        <section id="skills" class="section">
+            <div class="section-heading">
+                <span>02 / SKILLS</span>
+                <h2>What I Learn.</h2>
+            </div>
+
+            <p class="section-description">
+                현재 학습하고 있는 기술과 프로그래밍 언어입니다.
             </p>
-            <p>
-                I enjoy learning new technologies and developing
-                projects to improve my programming skills.
+
+            <div class="skills-grid">
+                <article class="skill-card">
+                    <span>01</span>
+                    <h3>C++</h3>
+                    <p>Programming Language</p>
+                </article>
+
+                <article class="skill-card">
+                    <span>02</span>
+                    <h3>Python</h3>
+                    <p>Programming Language</p>
+                </article>
+
+                <article class="skill-card">
+                    <span>03</span>
+                    <h3>HTML / CSS</h3>
+                    <p>Web Development</p>
+                </article>
+
+                <article class="skill-card">
+                    <span>04</span>
+                    <h3>JavaScript</h3>
+                    <p>Web Programming</p>
+                </article>
+
+                <article class="skill-card">
+                    <span>05</span>
+                    <h3>PostgreSQL</h3>
+                    <p>Database</p>
+                </article>
+            </div>
+        </section>
+
+        <!-- PROJECTS -->
+        <section id="projects" class="section">
+            <div class="section-heading">
+                <span>03 / PROJECTS</span>
+                <h2>My Projects.</h2>
+            </div>
+
+            <p class="section-description">
+                JavaScript 객체를 활용하여 프로젝트를 관리합니다.
             </p>
-        </div>
-    </section>
 
-    <section id="skills" class="section">
-        <h2>My Skills</h2>
-        <div class="skill-list">
-            <div class="skill">HTML</div>
-            <div class="skill">CSS</div>
-            <div class="skill">JavaScript</div>
-            <div class="skill">Python</div>
-            <div class="skill">C++</div>
-            <div class="skill">SQL</div>
-        </div>
-    </section>
+            <div class="project-controls">
+                <input type="search" id="projectSearch"
+                    placeholder="프로젝트 검색">
 
-    <section id="projects" class="section">
-        <h2>My Projects</h2>
-        <p class="section-description">
-            Projects are managed using JavaScript objects and classes.
-        </p>
+                <select id="tagFilter">
+                    <option value="all">모든 기술</option>
+                </select>
 
-        <div class="project-controls">
-            <input type="text" id="searchInput"
-                   placeholder="Search projects...">
+                <button id="resetProjects" class="secondary-button">
+                    초기화
+                </button>
+            </div>
 
-            <select id="categoryFilter">
-                <option value="ALL">All Categories</option>
-                <option value="DATABASE">Database</option>
-                <option value="WEB">Web Development</option>
-                <option value="PROGRAMMING">Programming</option>
-            </select>
+            <p id="projectCount" class="project-count"></p>
 
-            <button id="resetButton">Reset</button>
-        </div>
+            <div id="projectList" class="projects-grid"></div>
+            <p id="projectMessage" class="project-message"></p>
 
-        <p id="projectCount"></p>
+            <!-- 프로젝트 추가 -->
+            <div class="add-project">
+                <h3>Add a Project.</h3>
+                <p>새로운 프로젝트를 추가할 수 있습니다.</p>
 
-        <div class="projects-grid" id="projectList"></div>
+                <form id="projectForm" class="project-form">
+                    <label for="newTitle">프로젝트 제목</label>
+                    <input type="text" id="newTitle"
+                        placeholder="프로젝트 제목">
 
-        <h3 class="form-title">Add a New Project</h3>
+                    <label for="newDescription">프로젝트 설명</label>
+                    <textarea id="newDescription"
+                        placeholder="프로젝트 설명"></textarea>
 
-        <form id="projectForm">
-            <input type="text" id="projectTitle"
-                   placeholder="Project title" required>
+                    <label for="newTags">사용 기술 (쉼표로 구분)</label>
+                    <input type="text" id="newTags"
+                        placeholder="C++, JavaScript">
 
-            <select id="projectCategory" required>
-                <option value="">Select Category</option>
-                <option value="DATABASE">Database</option>
-                <option value="WEB">Web Development</option>
-                <option value="PROGRAMMING">Programming</option>
-            </select>
+                    <button type="submit" class="main-button">
+                        프로젝트 추가 +
+                    </button>
 
-            <input type="text" id="projectDescription"
-                   placeholder="Project description" required>
+                    <p id="formMessage" class="form-message"></p>
+                </form>
+            </div>
+        </section>
 
-            <input type="text" id="projectTags"
-                   placeholder="Technologies (e.g. HTML, CSS)">
+        <!-- CONTACT -->
+        <section id="contact" class="section contact-section">
+            <div class="section-heading">
+                <span>04 / CONTACT</span>
+                <h2>Let's Connect.</h2>
+            </div>
 
-            <button type="submit">Add Project</button>
-        </form>
+            <p class="contact-description">
+                새로운 경험과 배움을 통해 성장하고 있습니다.
+            </p>
 
-        <p id="formMessage"></p>
-    </section>
+            <div class="contact-info">
+                <div>
+                    <span>EMAIL</span>
+                    <a href="mailto:mingyeom1010@hufs.ac.kr">
+                        mingyeom1010@hufs.ac.kr
+                    </a>
+                </div>
 
-    <section id="contact" class="section">
-        <h2>Contact</h2>
-        <div class="content-box">
-            <p>Thank you for visiting my portfolio.</p>
-            <p>Email: mingyeom@example.com</p>
-        </div>
-    </section>
+                <div>
+                    <span>GITHUB</span>
+                    <a href="https://github.com/mingyeom1010"
+                        target="_blank" rel="noopener noreferrer">
+                        Visit My GitHub ↗
+                    </a>
+                </div>
+            </div>
+        </section>
+    </main>
 
-    <footer>
-        <p>© 2026 Kim Mingyeom. All Rights Reserved.</p>
+    <footer class="footer">
+        <p>© 2026 KIM MINGYEOM. ALL RIGHTS RESERVED.</p>
+        <a href="#home">BACK TO TOP ↑</a>
     </footer>
 
 </body>
